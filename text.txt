@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المحلل الرقمي للنص العربي</title>
+<style>
+body {
+    font-family: system-ui, -apple-system;
+    background: #f5f5f5;
+    margin: 0;
+    padding: 15px;
+}
+h1 {
+    font-size: 20px;
+    text-align: center;
+}
+textarea {
+    width: 100%;
+    height: 100px;
+    font-size: 18px;
+}
+button {
+    width: 100%;
+    padding: 12px;
+    font-size: 18px;
+    margin-top: 10px;
+}
+.result {
+    background: #fff;
+    padding: 10px;
+    margin-top: 15px;
+    border-radius: 8px;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+td {
+    padding: 5px;
+    border-bottom: 1px solid #ddd;
+}
+.total {
+    font-weight: bold;
+    font-size: 18px;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>المحلل الرقمي للنص العربي</h1>
+
+<textarea id="text" placeholder="اكتب كلمة أو جملة عربية"></textarea>
+<button onclick="analyze()">احسب</button>
+
+<div id="output"></div>
+
+<script>
+const letters = {
+    "ا": 9.10, "ل": 9.4, "م": 9.7, "ك": 12.8, "س": 16.1,
+    "ي": 9.9, "ط": 52.7, "ه": 11.3, "ع": 12.8, "ح": 20.2,
+    "ر": 11.2, "ن": 9.7, "ق": 14.9, "ج": 17.2, "و": 6.9,
+    "د": 11.9, "ذ": 12.5, "ب": 7.9, "خ": 21.3, "ف": 9.5,
+    "ز": 32.3, "ش": 24.5, "ت": 9.0, "ض": 30.25,
+    "ص": 34.9, "ظ": 45.2, "ة": 23.1, "ء": 31.7
+};
+
+function normalize(text) {
+    return text
+        .replace(/[إأآ]/g, "ا")
+        .replace(/ؤ/g, "وء")
+        .replace(/ئ/g, "يء")
+        .replace(/[ًٌٍَُِّْ]/g, "");
+}
+
+function analyze() {
+    const input = normalize(document.getElementById("text").value.trim());
+    let total = 0;
+    let rows = "";
+
+    for (let char of input.replace(/\s/g, "")) {
+        if (letters[char] !== undefined) {
+            total += letters[char];
+            rows += <tr><td>${char}</td><td>${letters[char]}</td></tr>;
+        }
+    }
+
+    document.getElementById("output").innerHTML = `
+        <div class="result">
+            <table>${rows}</table>
+            <div class="total">المجموع الكلي: ${total.toFixed(2)}</div>
+        </div>
+    `;
+}
+</script>
+
+</body>
+</html>
